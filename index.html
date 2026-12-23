@@ -110,11 +110,13 @@
         .schedule-list li:nth-child(3) { background: #dff9fb; color: #0984e3; }
         .schedule-list li:nth-child(4) { background: #e3fcef; color: #00b894; }
         .schedule-list li:nth-child(5) { background: #f3e5f5; color: #8e44ad; }
+        .schedule-list li:nth-child(6) { background: #fce4ec; color: #c2185b; }
 
         .lesson-num {
             background: white;
             width: 30px;
             height: 30px;
+            min-width: 30px;
             border-radius: 50%;
             display: inline-flex;
             align-items: center;
@@ -198,7 +200,7 @@
                 <button class="tab-btn btn-fri" onclick="openDay('fri', this)">Пт</button>
             </div>
 
-         <ul id="mon" class="schedule-list active">
+            <ul id="mon" class="schedule-list active">
                 <li><span class="lesson-num">1</span> Английский язык</li>
                 <li><span class="lesson-num">2</span> Английский язык</li>
                 <li><span class="lesson-num">3</span> Русский язык</li>
@@ -207,36 +209,39 @@
                 <li><span class="lesson-num">6</span> Литературное чтение</li>
             </ul>
 
-
             <ul id="tue" class="schedule-list">
-                <li><span class="lesson-num">1</span> Русский язык</li>
-                <li><span class="lesson-num">2</span> Математика</li>
-                <li><span class="lesson-num">3</span> Окружающий мир</li>
-                <li><span class="lesson-num">4</span> Английский язык</li>
-                <li><span class="lesson-num">5</span> Музыка</li>
+                <li><span class="lesson-num">1</span> Окружающий мир</li>
+                <li><span class="lesson-num">2</span> Английский язык</li>
+                <li><span class="lesson-num">3</span> Русский язык</li>
+                <li><span class="lesson-num">4</span> Математика</li>
+                <li><span class="lesson-num">5</span> Литературное чтение</li>
+                <li><span class="lesson-num">6</span> Загадки природы / Функциональная грамотность</li>
             </ul>
 
             <ul id="wed" class="schedule-list">
-                <li><span class="lesson-num">1</span> Математика</li>
-                <li><span class="lesson-num">2</span> Русский язык</li>
-                <li><span class="lesson-num">3</span> Литературное чтение</li>
-                <li><span class="lesson-num">4</span> Технология</li>
-                <li><span class="lesson-num">5</span> Физкультура</li>
+                <li><span class="lesson-num">1</span> Литературное чтение</li>
+                <li><span class="lesson-num">2</span> Физкультура</li>
+                <li><span class="lesson-num">3</span> Русский язык</li>
+                <li><span class="lesson-num">4</span> Математика</li>
+                <li><span class="lesson-num">5</span> Исследование</li>
             </ul>
 
             <ul id="thu" class="schedule-list">
                 <li><span class="lesson-num">1</span> Литературное чтение</li>
-                <li><span class="lesson-num">2</span> Русский язык</li>
-                <li><span class="lesson-num">3</span> Математика</li>
-                <li><span class="lesson-num">4</span> Английский язык</li>
-                <li><span class="lesson-num">5</span> ИЗО (Рисование)</li>
+                <li><span class="lesson-num">2</span> Информатика / Умники и умницы</li>
+                <li><span class="lesson-num">3</span> Русский язык</li>
+                <li><span class="lesson-num">4</span> Музыка</li>
+                <li><span class="lesson-num">5</span> Английский язык</li>
+                <li><span class="lesson-num">6</span> Математика</li>
             </ul>
 
             <ul id="fri" class="schedule-list">
-                <li><span class="lesson-num">1</span> Русский язык</li>
-                <li><span class="lesson-num">2</span> Литературное чтение</li>
-                <li><span class="lesson-num">3</span> Окружающий мир</li>
-                <li><span class="lesson-num">4</span> Физкультура</li>
+                <li><span class="lesson-num">1</span> Окружающий мир</li>
+                <li><span class="lesson-num">2</span> Информатика / Умники и умницы</li>
+                <li><span class="lesson-num">3</span> Физкультура</li>
+                <li><span class="lesson-num">4</span> Русский язык</li>
+                <li><span class="lesson-num">5</span> ИЗО</li>
+                <li><span class="lesson-num">6</span> Труд</li>
             </ul>
         </div>
 
@@ -256,15 +261,3 @@
                     <span class="bday-date">🎉 22 марта</span>
                     <span class="bday-name">Милана Смирнова</span>
                 </div>
-                <div class="bday-item bday-4">
-                    <span class="bday-date">🍰 10 апреля</span>
-                    <span class="bday-name">Даниил Козлов</span>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <script>
-        function openDay(dayId, button) {
-            document.querySelectorAll('.schedule-list').forEach(list => list.classList.remove('active'));
-            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
