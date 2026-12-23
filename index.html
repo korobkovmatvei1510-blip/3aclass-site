@@ -1,1 +1,222 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сайт нашего класса</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <span class="pill-tag">✨ Учебный год 2026–2027</span>
+            <h1>Портал нашего класса</h1>
+            <p>Расписание, домашка, таймер звонков и важные события</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Быстрые ссылки -->
+        <section class="quick-links">
+            <a href="#" class="q-btn btn-purple">💬 Чат класса</a>
+            <a href="#" class="q-btn btn-blue">📓 Электронный дневник</a>
+            <a href="#" class="q-btn btn-pink">📚 Учебники и тесты</a>
+        </section>
+
+        <!-- Живой таймер звонков -->
+        <section class="card timer-card">
+            <div class="timer-top">
+                <div>
+                    <span class="card-label">⏰ Сейчас по расписанию</span>
+                    <h2 id="timer-status">Загрузка времени...</h2>
+                    <p id="timer-sub">Сверяем с расписанием звонков</p>
+                </div>
+                <div class="timer-clock" id="live-clock">00:00</div>
+            </div>
+            <details class="bells-details">
+                <summary>Показать всё расписание звонков</summary>
+                <div class="bells-grid">
+                    <div><strong>1 урок:</strong> 08:30 – 09:15</div>
+                    <div><strong>2 урок:</strong> 09:25 – 10:10</div>
+                    <div><strong>3 урок:</strong> 10:30 – 11:15</div>
+                    <div><strong>4 урок:</strong> 11:35 – 12:20</div>
+                    <div><strong>5 урок:</strong> 12:30 – 13:15</div>
+                    <div><strong>6 урок:</strong> 13:25 – 14:10</div>
+                    <div><strong>7 урок:</strong> 14:20 – 15:05</div>
+                </div>
+            </details>
+        </section>
+
+        <!-- Сетка: Расписание (5 дней) + Домашка -->
+        <div class="grid">
+            
+            <section class="card schedule-card">
+                <h2>📅 Расписание (Пн–Пт)</h2>
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="showDay('mon', this)">Пн</button>
+                    <button class="tab-btn" onclick="showDay('tue', this)">Вт</button>
+                    <button class="tab-btn" onclick="showDay('wed', this)">Ср</button>
+                    <button class="tab-btn" onclick="showDay('thu', this)">Чт</button>
+                    <button class="tab-btn" onclick="showDay('fri', this)">Пт</button>
+                </div>
+
+                <ul id="mon" class="schedule-list active">
+                    <li><span class="num">1</span> Разговоры о важном</li>
+                    <li><span class="num">2</span> Алгебра</li>
+                    <li><span class="num">3</span> Русский язык</li>
+                    <li><span class="num">4</span> История</li>
+                    <li><span class="num">5</span> Физика</li>
+                    <li><span class="num">6</span> Английский язык</li>
+                </ul>
+
+                <ul id="tue" class="schedule-list">
+                    <li><span class="num">1</span> Геометрия</li>
+                    <li><span class="num">2</span> Литература</li>
+                    <li><span class="num">3</span> Биология</li>
+                    <li><span class="num">4</span> География</li>
+                    <li><span class="num">5</span> Информатика</li>
+                    <li><span class="num">6</span> Физкультура</li>
+                </ul>
+
+                <ul id="wed" class="schedule-list">
+                    <li><span class="num">1</span> Русский язык</li>
+                    <li><span class="num">2</span> Алгебра</li>
+                    <li><span class="num">3</span> Физика</li>
+                    <li><span class="num">4</span> Обществознание</li>
+                    <li><span class="num">5</span> Английский язык</li>
+                    <li><span class="num">6</span> Технология</li>
+                </ul>
+
+                <ul id="thu" class="schedule-list">
+                    <li><span class="num">1</span> Геометрия</li>
+                    <li><span class="num">2</span> История</li>
+                    <li><span class="num">3</span> Биология</li>
+                    <li><span class="num">4</span> Литература</li>
+                    <li><span class="num">5</span> Физкультура</li>
+                    <li><span class="num">6</span> ИЗО / Музыка</li>
+                </ul>
+
+                <ul id="fri" class="schedule-list">
+                    <li><span class="num">1</span> Алгебра</li>
+                    <li><span class="num">2</span> Русский язык</li>
+                    <li><span class="num">3</span> География</li>
+                    <li><span class="num">4</span> Английский язык</li>
+                    <li><span class="num">5</span> Информатика</li>
+                </ul>
+            </section>
+
+            <section class="card hw-card">
+                <h2>🔥 Домашнее задание</h2>
+                <div class="hw-item color-1">
+                    <span class="badge">Алгебра</span>
+                    <p>§ 14, решить № 215, 218 (а, б).</p>
+                </div>
+                <div class="hw-item color-2">
+                    <span class="badge">Русский язык</span>
+                    <p>Упражнение 142, выучить правило на стр. 78.</p>
+                </div>
+                <div class="hw-item color-3">
+                    <span class="badge">Физика</span>
+                    <p>Прочитать § 22, ответить на вопросы устно.</p>
+                </div>
+                <div class="hw-item color-4">
+                    <span class="badge">Биология</span>
+                    <p>Повторить конспект в тетради к проверочной.</p>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Дни рождения -->
+        <section class="card bday-card">
+            <h2>🎂 Ближайшие дни рождения</h2>
+            <div class="bday-grid">
+                <div class="bday-item">
+                    <span class="bday-date">12 января</span>
+                    <strong>Артём Смирнов</strong>
+                </div>
+                <div class="bday-item">
+                    <span class="bday-date">28 января</span>
+                    <strong>Алина Соколова</strong>
+                </div>
+                <div class="bday-item">
+                    <span class="bday-date">5 февраля</span>
+                    <strong>Максим Волков</strong>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <p>Сделано для нашего класса • 2026</p>
+    </footer>
+
+    <script>
+        function showDay(dayId, btn) {
+            document.querySelectorAll('.schedule-list').forEach(list => list.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(dayId).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        // Расписание звонков (часы и минуты начала/конца)
+        const lessons = [
+            { name: "1-й урок", start:, end: [9, 15] },
+            { name: "2-й урок", start:, end: [10, 10] },
+            { name: "3-й урок", start:, end: [11, 15] },
+            { name: "4-й урок", start:, end: [12, 20] },
+            { name: "5-й урок", start:, end: [13, 15] },
+            { name: "6-й урок", start:, end: [14, 10] },
+            { name: "7-й урок", start:, end: [15, 5] }
+        ];
+
+        function updateTimer() {
+            const now = new Date();
+            const h = String(now.getHours()).padStart(2, '0');
+            const m = String(now.getMinutes()).padStart(2, '0');
+            document.getElementById('live-clock').textContent = `${h}:${m}`;
+
+            const day = now.getDay(); // 0 = Вс, 6 = Сб
+            const statusEl = document.getElementById('timer-status');
+            const subEl = document.getElementById('timer-sub');
+
+            if (day === 0 || day === 6) {
+                statusEl.textContent = "Выходной день 🎉";
+                subEl.textContent = "Отдыхаем от уроков до понедельника";
+                return;
+            }
+
+            const currentMins = now.getHours() * 60 + now.getMinutes();
+
+            for (let i = 0; i < lessons.length; i++) {
+                const startMins = lessons[i].start[0] * 60 + lessons[i].start[1];
+                const endMins = lessons[i].end[0] * 60 + lessons[i].end[1];
+
+                if (currentMins < startMins) {
+                    const diff = startMins - currentMins;
+                    statusEl.textContent = i === 0 ? "Уроки скоро начнутся" : `Перемена перед ${i + 1}-м уроком`;
+                    subEl.textContent = `До звонка на ${lessons[i].name}: ${diff} мин.`;
+                    return;
+                }
+                if (currentMins >= startMins && currentMins < endMins) {
+                    const left = endMins - currentMins;
+                    statusEl.textContent = `Идёт ${lessons[i].name}`;
+                    subEl.textContent = `До конца урока осталось: ${left} мин.`;
+                    return;
+                }
+            }
+
+            statusEl.textContent = "Уроки на сегодня закончились 🚀";
+            subEl.textContent = "Можно отдыхать и делать домашку";
+        }
+
+        updateTimer();
+        setInterval(updateTimer, 15000);
+    </script>
+
+</body>
+</html>
 
